@@ -68,6 +68,30 @@ If user says "1" or "option 1", use that option directly.
 
 Skip the `jj new` when the user wants to keep amending the same change.
 
+## Locked GPG — commit unsigned, never block
+
+Signing behavior is `own` (gpg backend). If the key is locked — gpg agent
+cannot prompt, sign timeout, `failed to sign` — retry immediately with
+signing dropped and keep going:
+
+```bash
+jj --config signing.behavior=drop describe --stdin <<'EOF'
+<message>
+EOF
+jj --no-pager new
+```
+
+Then TELL the user: the change landed unsigned, unlock the GPG key
+(e.g. `gpg --clearsign </dev/null`), and offer to re-sign before pushing —
+jj signs when it creates/rewrites the commit, so recreate the change once
+signing works again:
+
+```bash
+jj new <parent-of-unsigned>
+jj squash --from <unsigned-change> --into @   # emptied source auto-abandons
+jj describe -m "<original message>"
+```
+
 ## Colocated repos (`.jj/` + `.git/`) — raw `git commit` is FORBIDDEN
 
 Why: jj snapshots the dirty working copy into an anonymous change on every
