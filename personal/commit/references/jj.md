@@ -68,10 +68,38 @@ If user says "1" or "option 1", use that option directly.
 
 Skip the `jj new` when the user wants to keep amending the same change.
 
+## Colocated repos (`.jj/` + `.git/`) — raw `git commit` is FORBIDDEN
+
+Why: jj snapshots the dirty working copy into an anonymous change on every
+jj command. If the same edits are then committed via `git commit`, the real
+(described) commit lands as a SIBLING and the earlier snapshot survives as
+an undescribed, non-empty head, pinned by `refs/jj/keep/*`. That is one
+orphan `(no description set)` side head per git commit, piling up in
+`jj log`. Symptom on the next jj run: "Reset the working copy parent to the
+new Git HEAD."
+
+GPG: never drop to git for signing. jj signs through its own `signing.*`
+config (gpg backend, same key as git) — `jj describe`/`jj commit -m` plus
+the colocated auto-export produce signed commits. Verify after export with
+`git verify-commit <sha>`.
+
+Read-only git (`log`, `status`, `show`) is fine.
+
+Cleanup if orphan snapshot heads already exist — audit
+`jj --no-pager log -r 'heads(all())'` and abandon every head with no
+description and no bookmark:
+
+```bash
+jj abandon <change-id>...
+```
+
+Abandoned changes stay recoverable via `jj op log` (undo) until GC; the
+`refs/jj/keep/*` refs reap themselves at `jj util gc`. Never hand-delete
+the keep refs — that breaks un-abandon.
+
 ## Notes
 
-- Colocated (`.jj/` + `.git/`): mutate only via jj — never `git add` /
-  `git commit` (desyncs them). Read-only git (`log`, `status`) is fine.
+- Colocated repos: see §Colocated above — mutate only via jj.
 - Git hooks (pre-commit) do NOT run under jj — the no-emoji rule from
   SKILL.md must be kept manually.
 - Verify afterwards: `jj --no-pager log --limit 3`

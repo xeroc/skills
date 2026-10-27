@@ -13,7 +13,10 @@ Check the repo root for a `.jj/` directory:
 
 - `.jj/` present (even if colocated with `.git/`) → follow
   [references/jj.md](references/jj.md) — gather context with `jj` and never
-  run mutating git commands
+  run mutating git commands. In a colocated repo a raw `git commit` mints an
+  orphan anonymous snapshot head per commit (jj.md §Colocated); jj GPG-signs
+  itself via its `signing.*` config, so signing is NEVER a reason to drop
+  to git
 - only `.git/` → follow [references/git.md](references/git.md)
 
 The reference file provides the exact commands for the pending diff, current
