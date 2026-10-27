@@ -83,6 +83,29 @@ config (gpg backend, same key as git) — `jj describe`/`jj commit -m` plus
 the colocated auto-export produce signed commits. Verify after export with
 `git verify-commit <sha>`.
 
+## Locked GPG — commit unsigned, never block
+
+If signing fails (jj errors with `failed to sign` — the agent passphrase is
+not cached), retry the SAME command with signing dropped and keep going:
+
+```bash
+jj --config 'signing.behavior="drop"' describe --stdin <<'EOF'
+<message>
+EOF
+```
+
+Then TELL the user: the change landed unsigned, unlock the GPG agent, and
+offer to sign afterwards — re-describe with force and the SAME message
+rewrites the commit with a signature (verified jj 0.46; change-id kept):
+
+```bash
+jj --config 'signing.behavior="force"' describe -r <rev> -m "<same message>"
+```
+
+In colocated repos NEVER re-sign via `git rebase --exec 'git commit
+--amend -S'` — rewriting the git side desyncs jj and mints duplicate
+imported heads. Re-signing goes through jj only.
+
 Read-only git (`log`, `status`, `show`) is fine.
 
 Cleanup if orphan snapshot heads already exist — audit

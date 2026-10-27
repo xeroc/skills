@@ -110,3 +110,7 @@ If user says "1" or "option 1", use that option directly.
 - do NOT prefix the category in the subject line with an emoji — this applies
   to git and jj alike (plain git: `pre-commit` enforces it automatically;
   under jj hooks don't run, so keep it manually)
+- signing is best-effort, never a blocker: if GPG is locked, commit UNSIGNED
+  (git: `-c commit.gpgsign=false`; jj: `--config 'signing.behavior="drop"'`),
+  tell the user the commit is unsigned, and offer the re-sign recipe from the
+  reference file's "Locked GPG" section — do not stall waiting for a passphrase
