@@ -1,0 +1,5 @@
+video/video-shotcraft/workbench/
+node_modules
+solana/qedgen/crates
+solana/qedgen/bin
+solana/qedgen/target

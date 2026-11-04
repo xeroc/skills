@@ -85,7 +85,7 @@ For a council session, seat 3–5 advisors:
 
 When the topic is specific (a niche, a channel shift, a current platform change) or the user wants sources, go beyond the dossiers:
 
-- **If a deep-research skill is installed** (e.g., `deep-research`): use it to find what the seated advisors have actually said or written about this topic class — books, essays, interviews, podcasts — plus current state of the debate.
+- **Research pass**: use the `web-research` skill (or built-in web search) to find what the seated advisors have actually said or written about this topic class — books, essays, interviews, podcasts — plus current state of the debate.
 - **If a video-analysis skill is installed** (e.g., `watch-video`): pull takes from specific talks/interviews the research surfaces.
 - **If a recency skill is installed** (e.g., `last30days`): check for recent takes when the topic is fast-moving.
 - **Otherwise**: use built-in web search for `[advisor name] + [topic]` per seated advisor, preferring primary sources (their own books, blogs, newsletters, talks) over roundup articles.
@@ -158,4 +158,4 @@ Users can extend the bench ("add my own advisor"). Create a dossier following th
 - **content-strategy** / **social**: When Handley/Vaynerchuk direction wins
 - **brand-strategy** / **marketing-psychology**: For Sharp's availability work and Sutherland's behavioral mechanics
 - **ab-testing**: When the disagreement map says "test it" — Hopkins would insist
-- **deep-research**: For the live research pass, when installed
+- **web-research**: For the live research pass

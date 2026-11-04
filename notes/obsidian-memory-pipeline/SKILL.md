@@ -21,9 +21,9 @@ JD structure with `00-09.System/` through `80-89.Attachments/`
 - Max ~2,200 chars combined. When MEMORY.md hits ~67% (~1,500 chars), promote stable entries.
 
 ### Tier 2 — Vault Living Files (on-demand)
-- `~/.obsidian/00-09.System/04.Context/now.md` — current operations, active projects
-- `~/.obsidian/00-09.System/04.Context/04.14 preferences.md` — communication style, delivery rules
-- `~/.obsidian/00-09.System/04.Context/04.15 environment.md` — hardware, services, known issues
+- `~/.obsidian/00-09.System/04.Context/04.11 Current State/now.md` — current operations, active projects
+- `~/.obsidian/00-09.System/04.Context/04.11 Current State/04.14 preferences.md` — communication style, delivery rules
+- `~/.obsidian/00-09.System/04.Context/04.11 Current State/04.15 environment.md` — hardware, services, known issues
 - `~/.obsidian/00-09.System/09.Maps/people-map.md` — plain-text contact index
 - `~/.obsidian/00-09.System/09.Maps/project-map.md` — plain-text project index
 
@@ -105,6 +105,7 @@ When creating programmatically (without Templater), use the JD folder paths and 
 
 - Templates reference pre-JD paths like `/Extras/People/` — always use JD paths when creating programmatically
 - Legacy emoji-based folders still exist; JD paths are canonical
+- Context living files live under `04.Context/04.11 Current State/` — the lookup map in USER.md omits that subfolder. If a Tier 2 path 404s, `search_files` the vault for the filename before concluding the file is gone; the subfolder numbering has drifted before
 - Track A identity files (`05.Identity/`) are read-only unless user explicitly asks
 - Daily notes are append-only — never remove content
 - Always register new JD IDs in `00.00 JDex.md` before creating files

@@ -107,6 +107,27 @@ The check tool cannot find all the errors.
 The tool cannot know if a word has its approved meaning.
 You must also compare your words with `references/word-list.md`.
 
+The tool can also give a false positive on punctuation inside a code
+identifier that you print in the text. A semicolon in a Rust type like
+`[u16;3]` raises rule 8.1 (semicolons). Code identifiers are technical
+names and are exempt. Note the hit as a false positive and keep the
+identifier (observed 2026-11-01, tweet draft: 1 error, 0 warnings,
+shipped as written). The same pass covers
+VERBATIM quotes from source documents: a rule 3.5 "-ing" warning on a word
+inside a quoted policy line ("injuries occurring outside the covered area")
+is a quotation-scope pass — the scope rule already excludes quoted text;
+note the hit and keep the quote (observed 2026-11-02, tweet draft: 0
+errors, 1 warning, shipped as written). The same pass covers a state word
+that comes from your source document: "pending" as an adjective names the
+mechanism state that a code comment describes ("realize the slash into
+stake_delta (pending)"). The word is source vocabulary; note the hit and
+keep the word (observed 2026-11-02, tweet draft: 0 errors, 1 warning,
+shipped as written). The same pass covers the PARENT READER's own technical
+noun with an -ing shape: "listing" in a reply draft raises rule 3.5, but it
+is the asker's word for the item under judgment — parent/source vocabulary,
+note the hit and keep the word (observed 2026-11-02, second tweet draft: 0
+errors, 2 warnings, both "listing", shipped as written). The same pass covers a CONTRACTION inside a verbatim quoted question used as a reply opener ("what's the proof of intent?") — quotation scope, note the hit and keep the quote (observed 2026-11-04, tweet reply draft: checker clean, contraction kept in the quoted opener).
+
 ## Reference files
 
 - `references/writing-rules.md` — all 53 rules and 4 recommendations, with examples. Read this file when you rewrite a document or when a rule is not clear.

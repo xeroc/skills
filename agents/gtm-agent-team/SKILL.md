@@ -34,6 +34,8 @@ When a user shares an external GTM playbook/framework, evaluate it against the a
 
 **What usually doesn't:** Channels, funnel model, budget assumptions, signal types, seat definitions.
 
+For the platform layer — running Hermes itself as the GTM agent (run-type selection, approval gates, stepwise autonomy, context-as-foundation, sandboxing) — see `references/hermes-gtm-practices-2026.md`, distilled from three 2026 practitioner sources.
+
 ## Architecture
 
 ```
@@ -133,3 +135,4 @@ Test after Phase 3: `python3 run.py --reset` should produce a full standup with 
 ## References
 
 - `references/developer-protocol-gtm-adaptation.md` — Detailed comparison: what transfers from B2B SaaS GTM playbooks vs what needs replacing for developer tools
+- `references/hermes-gtm-practices-2026.md` — Hermes-as-GTM-platform practices (run types, first job, approval gates, context loading, skills loop, stepwise autonomy, sandboxing, ops discipline) distilled from three 2026 practitioner sources, plus a mapping to the user's existing X-pipeline setup

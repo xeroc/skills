@@ -1,6 +1,6 @@
 ---
 name: chaoscraft-tributary-context
-description: "Project context for Fabian's active projects — Tributary, ChaosCraft, Allowly, Polycode. Use when working on these projects, researching competitors, or making decisions about them."
+description: "Project context for Fabian's active projects — Tributary, ChaosCraft, Allowly, Polycode, Inveigo. Use when working on these projects, researching competitors, or making decisions about them."
 version: 1.0.0
 triggers:
   - working on Tributary
@@ -47,6 +47,12 @@ triggers:
 ## Polycode
 - **What:** AI agent framework powering ChaosCraft
 - **Repo:** github.com/xeroc/polycode
+
+## Inveigo
+- **What:** Thesis-market product — back a thesis with money, anyone on Solana can attack it; judged by an AI agent, adjudicated on-chain
+- **Handle:** @inveigoxyz (teased by @xer0c 2026-10-26, "not live" — no URL/repo known yet)
+- **Relation:** Adjudication runs through Accord ("ai jury will judge the attacks through Accord", @xer0c 2026-10-26)
+- **Tweet-pipeline note:** Founder's own surface — never a reply target; its fresh vocabulary (thesis/attack/judge/jury) counts as founder-live kill vocabulary while hot
 
 ## Tributary Fundraising
 

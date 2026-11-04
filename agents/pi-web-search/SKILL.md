@@ -37,19 +37,3 @@ Always use the `web_search` tool. These counts are HARD MINIMUMS — count your 
 - **"deep research"** → **at least 8** queries, totally different keywords and angles, run across 2–3 successive batches (refine angles after each batch), to learn as much as possible about the topic.
 
 A single batched `web_search` call counts each query in `queries[]` toward the total. If your first batch is under the minimum, fire another batch before synthesizing.
-
-## Ranked results with URLs — DeepAPI web search
-
-`web_search` returns synthesized answers. When you need the ranked source list
-itself — URLs to cite, compare, or scrape — use DeepAPI instead. Also the path to
-take if the Exa → Perplexity → Gemini chain fails.
-
-bash
-[ -n "$DEEPAPI_API_KEY" ] || . ~/.deepapi/env
-curl -s --max-time 60 "https://deepapi.co/v1/search/web" \
-  -H "Authorization: Bearer $DEEPAPI_API_KEY" -H "Content-Type: application/json" \
-  -H "Idempotency-Key: $(uuidgen)" \
-  -d '{"query": "your search terms", "maxResults": 5, "maxCostUsd": "0.05"}'
-
-
-Results are in `.output` (title, url, snippet per item). Query under 500 chars. Full details: `deepapi` skill.

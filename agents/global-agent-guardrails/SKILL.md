@@ -25,7 +25,32 @@ ls ~/.agents/hooks/deny-dangerous.sh ~/.agents/hooks/dangerous-patterns.txt
 ~/.agents/hooks/test-guard.sh   # must end "failed: 0"
 ```
 
-If missing, rebuild from the wiring table below (full history: DeepAPI repo `docs/research/global-agent-command-guard-deep-research-2026-07-11.md`).
+If missing, rebuild from the wiring table below.
+
+## False positives — the hook matches the whole command string
+
+The deny hook pattern-matches the ENTIRE command, including heredoc bodies and
+quoted text — it cannot tell executing `rm -rf` from writing the words "rm -rf"
+into a log file. Observed 2026-10-27: a `cat >> file << 'EOF'` append was
+denied because the heredoc PROSE quoted a previously-denied `rm -rf` command;
+the identical append with clean text had succeeded minutes earlier.
+
+Rules:
+
+- Never place dangerous patterns in shell command strings, even as quoted text
+  you are merely writing. Content that mentions a blocked command (logs, docs,
+  notes) goes through file tools (`write_file` / `patch`), not `cat >>`
+  heredocs or `echo`.
+- A denial is final for that action: no retry, no rephrase, no alternate route
+  to the same outcome. It may be the hook rather than the human — treat both
+  the same.
+- Recovery: ask the user with the exact command so they can run it themselves
+  or approve a specific alternative; if they don't respond, do the
+  non-destructive remainder and report the blocked piece.
+- A recurring legitimate workflow that keeps tripping the hook is a pattern
+  problem — tune the pattern (next section) rather than working around it.
+
+Transcripts: `references/denial-false-positives.md`.
 
 ## Add or tune a pattern
 

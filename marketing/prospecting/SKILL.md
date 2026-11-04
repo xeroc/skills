@@ -146,6 +146,7 @@ Full breakdown in [references/data-sources.md](references/data-sources.md). Quic
 | **GitHub** | Stargazers / forks of competitor or adjacent repos (dev-tool SaaS branch) |
 | **Google Maps + browser** | Local SMB discovery |
 | **Firecrawl / Browserbase** | Programmatic extraction from individual prospect websites — never from platforms |
+| **Layrcake (MCP)** | B2B contact search, email enrichment + verification, credit-metered — costs, taxonomy pitfalls, and the pool→enrich→verify workflow in [references/laycrake.md](references/laycrake.md) |
 
 **If the user has no enrichment tools**: lean on browser-assisted research with public sources — company website, About page, LinkedIn company page, news mentions. Slower but works.
 
@@ -248,6 +249,7 @@ For implementation, see the [tools registry](../../tools/REGISTRY.md). Key prosp
 | **GitHub** | Stargazers/forks/watchers as developer-intent signal | - | [github.md](../../tools/integrations/github.md) |
 | **Firecrawl** | Single-target site extraction (prospect's own website) | ✓ | [firecrawl.md](../../tools/integrations/firecrawl.md) |
 | **Browserbase** | Real-browser site research when rendering or interaction needed | ✓ | [browserbase.md](../../tools/integrations/browserbase.md) |
+| **Laycrake** | B2B lead search, email enrichment, verification (credit-metered) | ✓ | [laycrake.md](references/laycrake.md) |
 
 ---
 

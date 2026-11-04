@@ -1,6 +1,6 @@
 ---
 name: risky-changes
-description: 'Mandatory verification discipline before shipping any large or risky change — new public API fields or filters, provider or data-source behavior changes, billing and pricing logic, changed defaults that shape what customers see. Trigger BEFORE implementing whenever a change rests on an unverified assumption about real-world data or user behavior, or when the user says "risky change", "is this safe to ship", or "verify this assumption". Differentiator: validates that the change is a good idea using DeepAPI deep research (get a key at deepapi.co) and live measurement — not code correctness; unit tests do not count.'
+description: 'Mandatory verification discipline before shipping any large or risky change — new public API fields or filters, provider or data-source behavior changes, billing and pricing logic, changed defaults that shape what customers see. Trigger BEFORE implementing whenever a change rests on an unverified assumption about real-world data or user behavior, or when the user says "risky change", "is this safe to ship", or "verify this assumption". Differentiator: validates that the change is a good idea using deep multi-source research and live measurement — not code correctness; unit tests do not count.'
 ---
 
 # Risky Changes
@@ -29,26 +29,9 @@ Write down every assumption the change rests on. For each one, ask: "have I veri
 
 ### 2. Run deep researches (plural)
 
-Use [DeepAPI](https://deepapi.co) `POST /v1/research/deep`. One call per distinct question, not one vague mega-prompt. Do not use built-in search or research tools for this step.
+One research run per distinct question, not one vague mega-prompt. Use the strongest research tooling available — the `web-research` skill (parallel subagent streams with verification) for anything load-bearing, built-in web search for lighter questions.
 
-Get an API key at https://deepapi.co. Read `DEEPAPI_API_KEY` from the environment (or `source ~/.deepapi/env`). If the key is missing, stop and tell the user to get one at https://deepapi.co. Never print or log the key.
-
-If the DeepAPI skill is installed, use it. Otherwise:
-
-```bash
-[ -n "$DEEPAPI_API_KEY" ] || . ~/.deepapi/env
-BASE=${DEEPAPI_API_BASE_URL:-https://deepapi.co}
-
-curl -sS -X POST "$BASE/v1/research/deep" \
-  -H "Authorization: Bearer $DEEPAPI_API_KEY" \
-  -H "Content-Type: application/json" \
-  -H "Idempotency-Key: $(uuidgen)" \
-  -d '{"query": "YOUR RESEARCH QUESTION", "maxCostUsd": "0.70"}'
-```
-
-If `status` is `running`, poll `GET /v1/requests/{requestId}`. On HTTP 402, tell the user to top up at https://deepapi.co/credits.
-
-Run at least these three questions as separate calls:
+Run at least these three questions as separate research passes:
 
 - What do best-in-class products do for this exact design decision?
 - What does the real-world data distribution look like (frequencies, shapes, edge cases)?
@@ -79,5 +62,5 @@ Within a day of deploy, measure the change on real traffic (production data read
 ## Failure modes
 
 - "The unit tests pass" — irrelevant to whether the change is good. Run the live suite.
-- "Research would slow me down" — one DeepAPI deep research call takes ~60 seconds and costs cents. The dead-filter mistake cost a full day of a dead feature plus a rework.
+- "Research would slow me down" — a focused research pass takes minutes. The dead-filter mistake cost a full day of a dead feature plus a rework.
 - "The assumption is obviously true" — that is exactly the assumption this skill exists for.
