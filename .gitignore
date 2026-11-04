@@ -3,3 +3,7 @@ node_modules
 solana/qedgen/crates
 solana/qedgen/bin
 solana/qedgen/target
+*.mp3
+*.tar.gz
+video/embedded-captions/modes/standard/fonts/fonts.css
+video/video-shotcraft/template/public/textures/live/detail-experiments.png
