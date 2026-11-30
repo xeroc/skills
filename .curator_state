@@ -1,9 +1,9 @@
 {
-  "last_report_path": "/home/xeroc/.hermes/logs/curator/20261030-131808",
-  "last_run_at": "2026-10-30T13:18:08.073128+00:00",
-  "last_run_duration_seconds": 904.129359,
-  "last_run_summary": "auto: no changes; llm: Scan complete. I read all three candidates in full, plus the entire 400-skill tree to confirm scope. Here is the honest result: **this candidate set contains zero clusters, and all three skills are already in the target umbrella shape.** No…",
+  "last_report_path": "/home/xeroc/.hermes/logs/curator/20261127-161406",
+  "last_run_at": "2026-11-27T16:14:06.697282+00:00",
+  "last_run_duration_seconds": 137.661298,
+  "last_run_summary": "auto: no changes; llm: skipped (consolidation off)",
   "last_run_summary_shown_at": null,
   "paused": false,
-  "run_count": 1
+  "run_count": 5
 }

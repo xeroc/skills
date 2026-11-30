@@ -119,4 +119,7 @@ Layrcake can't see follower counts; the twitterapi MCP can.
   Accord/Inveigo repos) is the authority on outreach rules, targets.json, and
   approval gates — read it when working there.
 - `marketing/prospecting` — ICP framework, qualification scoring, lead-sheet
-  output formats (overlapping skill, see curator note).
+  output formats. Deliberate split (curator, 2026-10-30): prospecting owns
+  the *methodology*, this skill owns *Layrcake MCP mechanics*. If the two
+  drift (prospecting's `references/laycrake.md` is a condensed earlier copy
+  from the same 2026-10-27 session), THIS skill is authoritative.

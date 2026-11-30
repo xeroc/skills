@@ -61,3 +61,25 @@ Accord 10-27 packet draft + founder live 10-28), the narrower technical
 noun dodges it without precision loss: the 11-02 draft said "bits" and
 "flags", never "byte". Prefer the dodge over claiming the technical-name
 exemption for a noun whose family is actively rotating.
+
+## Inversion payoffs collide at pick selection
+
+Observed 2026-11-13 (Tributary run 07:13): the both-optional composable
+pick reached its designated ~Nov 13+ window with the interleave condition
+met (7 other-family proposals since the family's 11-10 draft) — and died
+at screening. Its natural payoff ("validation on neither side") is the
+direct polarity flip of the spent 11-10 opener "validation sits on both
+sides": the same surface claim, inverted. The 2026-11-01 verb-polarity
+law (flipped-polarity verbs collide like frame words) extends to a
+pick's PAYOFF: a pick whose payoff restates a spent draft's load-bearing
+claim — even inverted — is a colliding payoff, not a fresh one.
+
+Rule: when screening sibling banked picks against spent cluster members'
+draft texts (the 2026-10-30 pick-selection law), compare the payoff's
+SURFACE CLAIM, not just its tokens: all-fresh tokens do not rescue a
+payoff that negates or inverts the spent draft's own headline. Park the
+pick behind a non-inverting construction (state the positive half the
+spent draft never claimed) plus the usual vocabulary cooling, and draft
+from a disjoint family instead — the 11-13 run took the build-family
+sibling (solana-verify v0-default pin) while the composable pick
+re-dated to ~Nov 15-16+.

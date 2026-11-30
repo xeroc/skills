@@ -1,0 +1,19 @@
+# Org/media accounts never replied under (lowercase handles, one per line).
+# Replies here buy nothing and read as brand spam — extend as they surface.
+a16z
+alibaba_cloud
+coindesk
+crowdstrike
+elevenlabs
+menloventures
+meteoraeco
+nasdaqexchange
+nikkeiasia
+octantapp
+ore
+solanaunivers
+solanafloor
+superteamae
+superteamde
+switchboardfdn
+therecord_media

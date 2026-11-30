@@ -54,7 +54,7 @@ def main() -> None:
 
     args = parser.parse_args()
 
-    query_arxiv(args.query, max_papers=args.max_papers)
+    print(query_arxiv(args.query, max_papers=args.max_papers))
 
 
 if __name__ == "__main__":

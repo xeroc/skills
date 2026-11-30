@@ -480,10 +480,7 @@ txid-404, siblings fine, single retry clean). A QUERY-SHAPED death
 class joins the transient one: when the same query 404s on the initial
 call AND on the doctrinal single retry while sibling searches in the
 same batch return data, suspect the operator set, not auth — re-run the
-simplified form (drop min_faves and similar operators) and scan that
-(observed 2026-10-30T14:32, riprap s3: "breakpoint 2026 lang:en
-min_faves:30" died twice, bare "breakpoint 2026" returned clean rows;
-the simplified re-run is the logged s3 result, surface still scanned).
+simplified form (drop min_faves and similar operators) and scan that.
 The class extends PROACTIVELY: a task-named query shape already logged
 dead gets the simplified form FIRST — 2026-11-01 pre-simplified the
 min_faves form and drew clean rows with no death (avoidance beats repair).
@@ -548,9 +545,9 @@ and fetch the last post with `x2llm tweet <id>` (there is no `x2llm get`)
 so the new draft does not repeat its angle or its closer — two "Live on
 mainnet." endings on the same day read as a bot. The file also carries `# POSTED`
 / `# ACCOUNT STATE` comment header lines above the draft block: they
-survive every overwrite — re-emit them and add a fresh ACCOUNT STATE
-line recording this run's posting-state pull result (riprap since
-10-22; Tributary and Accord adopted it 2026-10-26; re-emit on every overwrite). Echo discipline also
+survive every overwrite — re-emit them via `scripts/pending_rewrite.py` — the mechanical
+overwrite, never transcribed by hand; mechanics and pass gate:
+references/pending-file-mechanics.md. Echo discipline also
 covers distinctive image WORDS, not just angles and closers: a spent
 draft's image retires its vocabulary too ("a drip has no calendar."
 the verb "drips" became "sends" in the 10-21 referral draft). Carrier-word
@@ -816,7 +813,7 @@ unless Fabian asks to re-run it (2026-10-15: the Accord missing-middle
 shape was re-proposed because only the pending file was checked). In cron
 sessions without a
 send_message tool, `hermes send --list` lists targets and
-`hermes send --to 'telegram:Fabian Schuh 🇩🇪🇪🇺🌍 (dm)' '...'` is the CLI delivery path. Delivery mode is decided per TASK TEXT, not by the wrapper note alone (updated 2026-10-23T13:05): when the task explicitly names the step-5 send as the delivery ("The send_message call in step 5 IS the delivery") and caps the final response at a one-line status, SEND the hermes send DM and keep the final response to that line — the 2026-10-16T14:06 wrapper precedent does not apply, because its "self-DM forbidden" precondition no longer holds. Wrapper mode (proposal shipped in the response body) applies when the task carries the bare auto-delivery note WITHOUT that restoring sentence — AND when the runtime guard fires despite it: observed 2026-10-24T06:05, hermes send to Fabian's DM (with the restoring sentence present in the task text) was SKIPPED with "This cron job will already auto-deliver its final response to that same target. Put the intended user-facing content in your final response instead." The runtime now has the final word over the task text. On that skip: fall through to wrapper mode immediately — ship the full proposal (draft + why + the exact approval line) in the final response body, never retry the send, never treat the skip as failure. The DM attempt is still worth making (the guard's message is the signal), but plan the response body as the fallback carrier every time. The guard is per-run, not a stable regime: observed 2026-10-24T06:37 (Riprap), hermes send to the same DM went through first try ("sent"), the same morning the guard fired for the 06:05 Tributary run — never pre-decide wrapper mode; attempt the send in every run and let the outcome pick the mode. Further instances through 2026-11-01 confirm the guard is per-run and
+`hermes send --to 'telegram:Fabian Schuh 🇩🇪🇪🇺🌍 (dm)' '...'` is the CLI delivery path. Delivery mode is decided per TASK TEXT, not by the wrapper note alone (updated 2026-10-23T13:05): when the task explicitly names the step-5 send as the delivery ("The send_message call in step 5 IS the delivery") and caps the final response at a one-line status, SEND the hermes send DM and keep the final response to that line — the 2026-10-16T14:06 wrapper precedent does not apply, because its "self-DM forbidden" precondition no longer holds. A third mode joined 2026-11-08T08:21 and held through 11-20 at thirty-nine consecutive wrapper runs (see the highest-numbered x-pipeline-addenda file for the current count and standing notes; wrapper-mode in every run since): a task text carrying BOTH an explicit prohibition ("do NOT use send_message or try to deliver the output yourself") AND the restoring sentence resolves to the prohibition — zero send attempt, wrapper by instruction, full proposal in the response body. Wrapper mode (proposal shipped in the response body) applies when the task carries the bare auto-delivery note WITHOUT that restoring sentence — AND when the runtime guard fires despite it: observed 2026-10-24T06:05, hermes send to Fabian's DM was SKIPPED with "This cron job will already auto-deliver its final response to that same target. Put the intended user-facing content in your final response instead." The runtime now has the final word over the task text. On that skip: fall through to wrapper mode immediately — ship the full proposal (draft + why + the exact approval line) in the final response body, never retry the send, never treat the skip as failure. The DM attempt is still worth making (the guard's message is the signal), but plan the response body as the fallback carrier every time. The guard is per-run, not a stable regime: observed 2026-10-24T06:37 (Riprap), hermes send to the same DM went through first try ("sent"), the same morning the guard fired for the 06:05 Tributary run — never pre-decide wrapper mode; attempt the send in every run and let the outcome pick the mode. Further instances through 2026-11-01 confirm the guard is per-run and
 unpredictable: it alternates within one day (Tributary 2026-10-30
 morning skip, afternoon send; 2026-10-31 Tributary morning skip, riprap
 send 35 min later, Accord afternoon send; 2026-11-01 Tributary morning
@@ -1071,10 +1068,11 @@ drafting specifics): `references/cron-tweet-pipeline.md`.
 
 Run-log law addenda: read references/x-pipeline-addenda.md in the same
 pass as this section — it carries the cross-account pending-reply
-occupancy law, the sibling banked-lead register-verification law, the
+occupancy law, the sibling banked-lead register-verification law,
+the sibling-rationale menu re-dating honor law (addenda-49), the
 first-run one-day interleave extension (all observed 2026-11-03), plus
 relocated detail: draft sourcing and the CF-mine; riprap copy-trap
-glosses.
+glosses. Numbered successors follow; highest number wins.
 When the fresh-left menu is all-blocked, ENUMERATE the mine instead of
 reading it: `grep -rhoE "CF-[0-9]{3}" programs/tributary/src
 --include=*.rs | sort | uniq -c` yields the complete invariant set; diff

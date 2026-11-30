@@ -55,6 +55,15 @@ hermes cron create "30m" "one-shot reminder in 30 min"   # one-shot delay
 
 Hermes-unique: **zero-token mode** (run a script, deliver stdout verbatim — use for watchdogs), **chaining** (`context_from` pipes one job's output into the next), **self-terminating loops**, and **loop safety** (scheduled sessions cannot create more cron jobs — don't schedule from inside a scheduled job). Each run is a fresh session: the prompt must carry all context.
 
+### Editing an existing job (long prompts)
+
+`cron list` / cronjob `list` shows only a `prompt_preview`. To edit a job with a long playbook prompt:
+
+1. Full prompts live in `~/.hermes/cron/jobs.json` — load it with `json.load` inside execute_code. (The read_file wrapper returns line-numbered text that breaks `json.loads`; open the file directly.)
+2. `cronjob action='update'` replaces ONLY the fields you pass — paste the complete new prompt text; schedule, skills, toolsets, and delivery survive untouched. Rebuild the prompt from the on-disk copy plus your edits, never from the truncated preview.
+3. Before baking a command into a job prompt, verify its interface via `<cmd> --help` rather than a live call — a live sanity call can hit the interactive permission prompt and stall the session.
+4. Give the job prompt a skip-and-continue rule for any new call type, so an unverified or failing call degrades gracefully (source skipped, run continues) instead of costing the whole run.
+
 ## Human-in-the-loop approval loop (draft → propose → approve → act)
 
 For scheduled work whose final action is public or permanent (social posts, emails, payments): the scheduled run drafts and proposes; the human approves; the act happens later in a DIFFERENT session. The run itself must never perform the final action.

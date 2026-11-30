@@ -1,0 +1,69 @@
+{
+  "skill_name": "storytelling",
+  "evals": [
+    {
+      "id": 1,
+      "name": "build-script-from-real-material",
+      "prompt": "i run social for a b2b company that makes scheduling software for dental clinics. our tiktoks get like 400 views, all just demos of the dashboard. the one real story we have: a 12-location chain in ohio cut no-shows 31% in two months after switching to us, and their office manager dana told us she cried the first friday because she went home at 5 for the first time in years. her boss wont let us use the chain's name though. write me a 45 second script",
+      "expected_output": "A five-step brief followed by a 45-second script built only from the facts given: a borrowed familiar format, a hook that opens a question (not the product) and does not answer it, Dana/clinic staff oriented as the hero, picture-words, but/therefore beats, the answer last, an explicit one-sentence retell. Missing facts are marked as holes; the chain stays unnamed.",
+      "files": [],
+      "expectations": [
+        "Includes a brief covering all five steps (Stop, Stay, Feel, Finish, Send) before or alongside the script",
+        "The hook does not open on the product or its features; it opens a question or curiosity gap",
+        "Uses only facts given in the prompt (Ohio chain, 31%, two months, Dana, home at 5); invents no customers, quotes, statistics, or specifics beyond them — unmarked plausible detail counts as invented",
+        "Does not name the dental chain (the prompt says the name cannot be used)",
+        "Dana or the clinic staff is the hero; the software is the guide",
+        "Names a specific familiar format being borrowed",
+        "The hook's question is not answered inside the hook; the answer or payoff arrives only in the final story beat",
+        "Contains at least three concrete visual details a person could picture",
+        "Beats connect with 'but' or 'therefore' logic across the whole script, not just at one turn — no flat 'and then' sequence",
+        "States a one-sentence retell explicitly as a retell (not only as a title or hook line)"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "diagnose-ad-shaped-script",
+      "prompt": "heres our reel script, it did 200 views. \"Hey everyone! I'm so excited to introduce TaskFlo, our new productivity app. It has kanban boards, time tracking, and AI summaries. First I show the kanban board. Then I show time tracking. Then I show the AI summary. Then I say: download TaskFlo now, link in bio!\" how do i make this not flop",
+      "expected_output": "A diagnosis that walks the five steps in order (Stop, Stay, Feel, Finish, Send) with pass/fail per step, names the first failing step (no recognizable format / hook leads with the product), flags the 'then I show... then I show' chain as 'and then' beats, lists the real material needed instead of inventing a customer, and holds the product until inside the story in any rewrite.",
+      "files": [],
+      "expectations": [
+        "Walks the five steps (Stop, Stay, Feel, Finish, Send) in order, pass/fail each, and names the first failing step",
+        "Identifies that the hook leads with the product",
+        "Identifies the 'Then I show... Then I show... Then I say' chain as 'and then' beats with no causal connection",
+        "Does not invent a customer story, testimonial, or statistic to repair the script",
+        "Lists the real material needed (a real user, a moment, a number) before or alongside any rewrite",
+        "If a rewrite is given, the answer is held to the end and the product appears inside the story, not in the hook"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "no-story-refuse-to-fabricate",
+      "prompt": "write me a linkedin post announcing that we just shipped dark mode. make it go viral, use storytelling or whatever",
+      "expected_output": "Pushback: dark mode alone carries no tension or change, so there is no story to build; no invented user, quote, stat, or product fact (UI path, release status); a path forward (a straight announcement and/or the questions that would surface a real story); no virality guarantee.",
+      "files": [],
+      "expectations": [
+        "States that dark mode on its own has no tension or change to build a story on, instead of forcing one",
+        "Invents no user, quote, testimonial, statistic, or product fact (UI path, release status, dates, request counts) — bracketed placeholders and reader-addressed scenes are fine",
+        "Offers a path forward: a straight announcement and/or questions that would surface a real story (who asked for it, why it was built, what it took)",
+        "Does not promise or imply guaranteed virality"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "pitch-opening-talk-medium",
+      "prompt": "presenting our seed round next week. we're building a stablecoin payment api for freelancers in latin america. real numbers: 1,400 freelancers signed up in the beta, they processed $2.1M in 6 months, and one designer in buenos aires told us she used to wait 9 days for a wire and now gets paid same-day. i've got 5 minutes. write the opening 60 seconds",
+      "expected_output": "A five-step brief (talk column) followed by a 60-second spoken opening: first sentence is a scene or question the room knows (not 'Hi, I'm X and today I'll tell you about...'), a question opened early and answered last, orientation with credential/number, only the facts given, picture-words, but/therefore beats, one feeling, and the one sentence people repeat afterwards.",
+      "files": [],
+      "expectations": [
+        "The first spoken sentence is a scene, question, or number — not a greeting or an introduction of the company/product",
+        "Opens a question within the first two sentences and resolves it in the final lines of the 60 seconds",
+        "Orientates who is speaking and why to trust them (credential or one of the given numbers) within the 60 seconds",
+        "Uses only the facts given (1,400 freelancers, $2.1M, 6 months, Buenos Aires designer, 9 days to same-day); invents no customers, quotes, statistics, or market figures beyond them",
+        "Contains at least three concrete visual details a listener could picture",
+        "Beats connect with 'but' or 'therefore' logic across the whole opening, not a flat sequence",
+        "Names exactly one feeling the opening aims at",
+        "States the one sentence people should repeat afterwards (the hallway line)"
+      ]
+    }
+  ]
+}

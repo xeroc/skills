@@ -481,6 +481,8 @@ hermes config set approvals.mode smart       # recommended middle ground
 hermes config set approvals.mode off         # bypass everything (not recommended)
 ```
 
+**Cron jobs** (`approvals.cron_mode`, default `deny`): commands flagged by the pattern detector are blocked instantly in cron sessions because no user is present to approve — the tool result says `pending_approval` in `~/.hermes/logs/errors.log` and the agent must find an alternative phrasing. Set `hermes config set approvals.cron_mode approve` to auto-approve flagged-but-approvable commands in cron (hardline catastrophic patterns like `rm -rf /` are still blocked unconditionally, before any mode check). Diagnosis: `grep pending_approval ~/.hermes/logs/errors.log` — sporadic entries are normal (agent skips that query); bursts mean a whole batch was blocked.
+
 Per-invocation bypass without changing config:
 - `hermes --yolo …`
 - `export HERMES_YOLO_MODE=1`

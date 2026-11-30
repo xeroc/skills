@@ -57,13 +57,21 @@ the wallet holding ≥ seed in that mint's tokens. Confirm the court with
 with its "no court registered for mint" error and relay it.
 
 1. Draft the thesis — a markdown body file (`thesis.md`) + a short title.
-   Controversial and attackable is the point.
+   Controversial and attackable is the point. Optionally pick a domain chip
+   (arena topic filter) — any value surfaces as a chip; common: `Crypto | AI |
+   Science | Markets | Politics | Culture | Meta`. Omitted = chipless.
+   The body file must be the BARE body (no `---` frontmatter block): the CLI
+   builds the manifest itself from the flags. When publishing from an
+   archived draft that carries frontmatter (e.g. `meta/theses/*.md`), strip
+   the frontmatter block first: `awk '/^---$/{n++;next} n>=2' file.md | sed '/./,$!d'`.
 2. Publish the manifest (upload FIRST — on-chain stores only the hash):
 
    ```bash
    CLAIM=$(npx @inveigo/cli thesis-publish --mint "$MINT" \
-             --title "Your thesis title" --body-file thesis.md --quiet)
+             --title "Your thesis title" --domain "Culture" \
+             --body-file thesis.md --quiet)   # --domain optional
    ```
+
 
    If the upload throws, STOP — never call `create-item` with a hash whose
    manifest never landed (the text would be lost forever).
