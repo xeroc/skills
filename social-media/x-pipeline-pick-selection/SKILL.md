@@ -90,6 +90,43 @@ ADR files are `NNNN-slug.md` under `apps/docs/adr/`. A glob shaped like
 `ADR-0024*` returns "No such file" with exit 0 — a silent miss, not an
 error class. Locate by numbered prefix: `ls apps/docs/adr/ | grep -i 0024`.
 
+## 8. A banked pick's NAME carries no collision information; its SOURCE COMMENT does
+
+A fresh-left entry is a label invented at banking time ("claimant-never-signs
+~Dec 2+"). The date on it is a freshness claim about that LABEL. The fact the
+draft would actually ship is the source comment the label points at, and that
+comment can be the same claim a sibling instruction's draft landed on days
+later — without sharing a single token with the label. Observed 2026-12-02
+(riprap): the banked `claim_payout.rs` pick read fresh by name; its comment
+("cranking someone else's claim pays that someone, never the cranker") was
+the 12-01 am crank-destination draft ("the crank pays the payee the deposit
+fixed. whoever sends it.") at one day, same account. Killed on the screen;
+re-dated ~Dec 5+.
+
+Screen order when a directive hands you several dated picks:
+1. Read each pick's source comment (not its name) against the 0–2d DRAFT texts
+   of the same account — one grep per comment's claim words.
+2. The survivor gets the full source-verify read; the dead pick gets a
+   re-date and a one-line reason in the fresh-left list.
+3. Reading both sources first sinks the verify read into the dead pick
+   (the 10-28 sunk-verify lesson).
+
+A hit on this screen is a PAYOFF collision, not a token collision — different
+words, same claim. Token probes (`scripts/token_probe.py`) cannot see it;
+only reading the comment against the spent draft's claim does.
+
+## 9. Shared nouns with 0–1d drafts are adjudicated per REFERENT, and logged
+
+A short draft will share its topic nouns with yesterday's drafts on the same
+account (key / address / wallet / pool / signs). That is draftable when each
+shared noun denotes a different thing and the construction differs — but the
+adjudication is the receipt. Write one line per shared noun: what the
+sibling's noun denoted, what mine denotes, how the constructions differ. A
+shared noun with no logged line is the gap a later audit finds. Worked
+example 2026-12-02 (riprap): "key" = the legacy payments delegate (trib 0d)
+vs the ownership authority (mine); "signs" = bare SVO ("the program signs
+the pull") vs "only dissolve signs with it" (with-PP, 0 hits anywhere).
+
 ## Pitfalls
 
 - Do not treat a banked pick's "undated, behind X territory" note as a

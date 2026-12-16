@@ -186,7 +186,10 @@ manual-run verification: references/x-reply-scout.md.
   probe inverted hot/cold), `python3 -c` set-intersection sandbox trip,
   asks inside competitor-promo threads stay rejects, `nothing` in an
   additive tail counts against the negation budget, virgin-file screening
-  by field name before any verify read (2026-11-27).
+  by field name before any verify read (2026-11-27), the soft-drop
+  construction SERIES audit + drop-free fallback, the named-and-dropped
+  reply acceptance class with quote-led openers, one-proposal banking of
+  the in-window original when a reply wins the slot (2026-12-01).
 - `scripts/ledger_slice.py` — slice/grep the ~1.8 MB run ledger newest-first
   without reading it whole (`head lo hi`, `grep <regex>`, `headers [n]`).
 - `references/ledger-format.md` — full ledger anatomy, real ACCOUNT STATE

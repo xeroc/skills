@@ -42,6 +42,41 @@ pending file. Standing order for a pipeline run:
    appears exactly twice: TWEET block + POST command) and header count. Never by
    line-index slicing, which is off-by-one-prone and returns False on a correct file.
 
+## Pending file vs ledger DIVERGENCE — neither is "the current draft" alone
+
+The pending file and the ledger are written by different steps of a run, and a run
+can finish one and not the other. Observed 2026-12-02 (riprap am): the ledger
+carried the 12-01T15:05 riprap entry while the pending file's top `# ACCOUNT STATE`
+stamp and mtime still showed the 07:47 run — the afternoon run's
+`pending_rewrite.py` never landed. A reader trusting the file alone would have
+treated the morning draft as the only displaced slot and never learned the
+afternoon angle was already proposed (and therefore spent).
+
+At run start, read BOTH and reconcile before the spend call:
+- `ledger_slice.py headers --pipeline "<Pipeline> run" --limit 3 --pending 3`
+  prints the newest own-pipeline headers AND the pending file's top stamps side by
+  side (the intended use of `--pending`: ordering by content stamps, not by clock).
+- The file's top stamp must match the ledger's newest own-pipeline stamp (to the hour).
+
+On divergence:
+- The FILE's draft is displaced by this run's overwrite (normal law), confirmed
+  unposted by the posting-state pull as usual.
+- The LEDGER-ONLY draft is ALSO spent-unposted — it was proposed to the inbox.
+  Name it explicitly in the overwrite note and in the new ACCOUNT STATE line so
+  nobody re-drafts its angle from the file's silence.
+- The repair is a normal `pending_rewrite.py` run, never a hand-rolled header
+  rewrite (the 11-27 hand-rolled class dropped sibling lines). Log
+  "PENDING-FILE REPAIR NAMED" in the state line so sibling pipelines inherit the
+  reconciliation.
+- Extract stamps with `l.split(" ", 3)[3]` (the full date+time token), never a colon
+  split, which collapses same-day siblings.
+
+Cheap receipt in two plain terminal calls: `grep -o 'ACCOUNT STATE 2026-[0-9T:-]*'
+PENDING | head -3`, then `grep -n '^## ' LEDGER | head -3`. Keep `$(...)`
+substitution OUT of a chained `cd && ... && ...` line — the sandbox parser refuses
+that shape as "malformed executable payload" even when every command inside is a
+plain grep; run the sub-command on its own line instead.
+
 ## Angle-selection walls (read before deriving a pick from an unread source)
 
 These generalize the drafting-side lessons recorded in run-log.md. Apply them in

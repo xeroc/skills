@@ -267,7 +267,121 @@ tokens as argv (`python3 /tmp/<pipeline>_probe_<stamp>.py "tok1" "tok2" ...`)
 and extend it with write_file + patch when the kill set grows — this run reused
 a single probe file for six successive kill-set sweeps instead of writing six.
 
-## 18. Both pipelines' primary skills are manual-authored: the review pass routes learnings HERE
+## 19. Use the shipped `quote_scan.py` for the ever-run grep — do not hand-roll window greps
+
+`fabian-writing-style/scripts/quote_scan.py` already implements the ever-run
+check with the two properties a hand-rolled `/tmp` grep lacks: a QUOTE LAYER
+(`--quotes`) that separates draft-text hits from rationale prose (the 11-10
+quote-fragment law), and HEADER DATING — every hit is stamped with its owning
+`^## ` header, so 0d / 1d / 7d is read off the entry instead of guessed. Form:
+
+    python3 ~/.hermes/skills/personal/fabian-writing-style/scripts/quote_scan.py --quotes "tok1" "tok2" ...
+
+(`LEDGER=` env or `--ledger` for another file; drop `--quotes` for window mode
+when a quote-layer 0 needs confirming against menu/prose notes.) The pending
+files are NOT in the ledger corpus — grep them separately for 0d sibling
+carriers (law 20). Observed 2026-11-30T15:05 (Accord pm): three throwaway
+`/tmp/acc_grep*.py` renderers written for one run's kill sweeps while the
+shipped script sat unopened; the SKILL.md's own locator law ("never conclude a
+script is absent without the category glob") applies to scripts you already
+know exist too — `ls scripts/` first, then write nothing.
+
+## 20. The OWN pending file's TWEET body is the first entry of a second same-day draft's kill set
+
+The 11-30 pm draft's first closer ("...writes it back on a line you can read.")
+re-ran the own morning draft's beat-2 verb+particle+object ("writes it back",
+0d, same pipeline, same surface). The morning ledger entry quotes its own
+draft, so the ledger grep HAD the hit — but the first three candidate closers
+were phrased before anyone looked. Law: before phrasing beat one of a second
+same-day draft, read the pending file's current TWEET block as kill vocabulary
+(numbered law 11 scans SIBLING pending files; the slot you are about to
+overwrite is your OWN 0d carrier set). Payoff corollary: a closer that
+restates the pending draft's step sequence under different tokens (v5's "read,
+change, write" = deserialize -> mutate -> serialize, the morning draft's own
+beat 2) is a payoff-collision under the 10-27 law with zero shared tokens.
+Build the new draft's payoff on what the pending draft did NOT claim — for the
+11-30 pair, the morning draft owned the chosen-option trade and the pm draft
+took the REJECTED option's reason plus the error-leaves-account-untouched
+property that the morning entry listed under NOT claimed.
+
+## 21. An author's own self-reply occupies a thread for reply drafts — read reply AUTHORS
+
+@chiragkotadiya (Nov 29, f=6) closed on the literal category question "Who
+audits the AI juror?" — a textbook class-3 shape and, against a 19-run zero
+streak, a tempting one. The thread pull (`x2llm tweet <id>` + render_tweet.py)
+killed it: the sole reply was the author's own follow-up (an unrelated
+regulatory thread, f=79). An author who runs their own reply section has
+already chosen what the thread is about; a product-adjacent drop under a
+question they posed earlier reads as a drive-by even when the question is
+unanswered in substance. Law 8 (pending-proposal occupancy) already binds our
+account, the founder, and our proposals; this extends the set to the PARENT
+AUTHOR's self-replies — an author-run reply section is a reject on register.
+Corollary on this question shape: "who audits X" / "who watches X" rows also
+carry the founder-hot "audit" root (Inveigo thesis title, 10-29/30); a tempting
+row that dies on two independent kills is the normal shape, not bad luck.
+
+## 23. A reservation wall DISCHARGES when any own draft spends the reserved root — then adjudicate by INSTRUCTION HALF
+
+A pick banked "undated, behind reservation X" (the riprap crank-destination
+law sat behind the `crank` reservation for six weeks of menus) unblocks the
+moment ANY own draft prints the reserved root — including a draft on the
+SAME SUBJECT. The own 11-30 pm riprap draft spent `crank` ("the crank runs
+only then."); the 12-01 am run then drafted the banked law and had to
+adjudicate a 1d same-subject adjacency that the bank note never anticipated.
+Resolution that held: split by INSTRUCTION HALF. The spent draft claimed
+the STATE GATE on the instruction (when it runs); the new draft claimed the
+constraint INSIDE it (where it pays: exactly one address passes, crank.rs
+L35-51). Disjoint payoff, zero shared carriers, the mechanism's own noun
+("the crank") claimed under technical-name exemption as load-bearing, and
+the adjacency flagged to Fabian in the proposal with an explicit hold-until
+(~Dec 3) so he can space it if he prefers. Law: when a wall's reserved root
+is spent, re-screen the banked pick against the SPENT DRAFT'S CLAIM SCOPE,
+not against its subject noun; same-instruction drafts coexist when their
+halves are disjoint (gate vs constraint, path vs order, create-time vs
+execute-time — the 10-29 lifecycle-stage law at instruction granularity).
+Always give the approver the hold-until date; the ledger entry logs the
+exemption and the second-same-day-run family switch.
+
+Companion (same run): a TEST DOC can state more than the test BODY asserts
+(lifecycle.rs L604-605 names both refusal halves; the body asserts only
+sponsored->owner). The constraint's code enforces both, so the draft's
+second beat was true — but the gap is an ENGINEERING FLAG in the proposal
+(never copy), and the entry's accuracy note must say which half the test
+body covers so a later run never cites "the test proves it" for the
+unasserted half. Extends law 13 (restate the source set) to test docs.
+
+## 24. Two more hardline/approval shapes (2026-12-01, riprap am)
+
+- A status echo folding THREE `$(...)` substitutions into one line, one of
+  them `grep -c '^## '`, returned `BLOCKED (hardline)` — unconditional, no
+  approval path — and swallowed the ledger_append chained after it. The
+  trigger is the parser's view of a quoted pattern inside `$( )` (kin of the
+  11-29 "double quotes in pattern" receipt; no double quotes needed).
+  Rule: one substitution per plain call; header-count / duplicate /
+  ordering assertions go into a write_file'd `/tmp` checker. Because a
+  hardline block is silent about partial execution, re-check ledger headers
+  and byte counts BEFORE retrying the append (the 10-29 double-apply law).
+- `python3 - <<'PY'` is the same approval-gated shape as `<<EOF` (law 6/17
+  have no delimiter exception). The only heredoc that passed in the same
+  run was `cat > /tmp/x.py <<'PY'` WRITING a script — the gate is the
+  interpreter on stdin, not the heredoc. Default remains write_file.
+
+## 25. Write order under budget pressure: pending file first, ledger last, never claim an unexecuted overwrite
+
+Observed 2026-12-01T15:05 (riprap pm): the tool budget ran out AFTER
+`ledger_append.py` landed but BEFORE `pending_rewrite.py` ran — the new
+ledger entry claimed "OVERWRITTEN via pending_rewrite.py" while the pending
+file still held the morning draft. Fixed order: draft final (STE clean) ->
+`pending_rewrite.py` (pass-gate prints seen) -> `ledger_append.py` ->
+proposal. The pending file is the primary cross-run state; the ledger is the
+derived record, so it is also the safe write to lose. If the budget dies
+mid-run, the wrapper proposal carries an explicit STATE FLAG naming which
+writes landed; the next run trusts the pending file's TIMESTAMP line, never
+the ledger's overwrite claim. Detail: `references/x-pipeline-addenda-66.md`
+(also carries the hardline parser-block class for stacked quoted grep stages
+— filter inside the python helper instead).
+
+## 22. Both pipelines' primary skills are manual-authored: the review pass routes learnings HERE
 
 `tributary` and `fabian-writing-style` both carry `created_by=None`. An
 autonomous review pass cannot patch either (refused: "Manually authored skills

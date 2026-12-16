@@ -2,7 +2,7 @@
 
 Dated run-note for the owner to lift into `tributary` SKILL.md by hand (that
 skill is manual-authored, `created_by=None`; autonomous curation is refused —
-see SKILL.md law 18 here). Everything below is source-verified in the
+see SKILL.md law 22 here). Everything below is source-verified in the
 2026-11-30 trib am run.
 
 ## CONSUMED record → paste into the PaymentFrequency section (after the MAX_MONTHLY_ITERATIONS note)

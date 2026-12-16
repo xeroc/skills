@@ -384,3 +384,69 @@ vault transfer. Keep the gated side's condition nouns in virgin compounds
 ("withdrawal delay", "open draw") when the bare nouns are sibling-hot
 (`delay`, `draw`), and use the PLURAL of a noun whose singular is a
 same-day closer carrier ("two balances" vs "Treasury balance frozen").
+
+## Reply-hunt: the drop-construction SERIES audit (2026-12-01, acc am)
+
+After 20 consecutive acc reply-hunt zeros, the maxime_bucaille parent
+(Nov 30, f=50) was accepted — and the soft drop had to be abandoned
+because every construction shape is mined. The drop constructions form a
+series with the same rotation law as closer families; audit the SHAPE
+against the whole series, not only the words:
+
+1. it-cleft — "it is the part i build on @solana" (kay 10-27)
+2. flat SVO — "i build that check on @solana." (lewang 10-29)
+3. fronted-adverbial — "on @solana, i build one." (0xprinc 10-30)
+4. wh-cleft — "the who is what i build on @solana." (11-01)
+5. possessive-infinitive — "i build that rail on @solana." (nicolasarnedo
+   11-18, UNPOSTED proposal — proposed-but-unapproved is spent)
+6. copular+relative — "the jury step is the one i build on @solana .."
+   (spockwoz 11-26, UNPOSTED)
+
+In-run kills on 12-01: "the fourth thing ... is the one i build" (= #6),
+"that is what i build on @solana" (= #4). When the target parent repeats
+a recent proposal's domain MOVE (chargeback -> dispute rail, the 11-18
+shape at 13d) AND two series members sit inside the window, no fresh
+construction exists without forcing it. Grep the series tokens
+(`the one i build`, `what i build`, `i build that`, `i build the`) as part
+of every reply candidate check. Sanctioned fallback: the DROP-FREE reply —
+quote the parent, name the gap, insight stands alone; the day's drop
+budget stays UNSPENT (originals spend nothing), so a later same-day
+reply may still carry a drop.
+
+## Seventh reply acceptance class: named-and-dropped (2026-12-01)
+
+A parent that names the exact gap in its own body and then OMITS it from
+its own prescription list leaves an implicit ask. Observed: "Chargebacks
+assume a person who can pick up the phone and dispute" in paragraph two,
+then "three things right: settlement / authorization / identity" — dispute
+dropped, and the post closes on a class-5 builder close ("that's where
+this gets built"). The reply quotes that sentence back verbatim and names
+the omission: a correction, not a pitch. Preconditions are the standard
+full-body checks (root names no product as the answer, no author
+self-reply promo, founder absent from the thread, reply section not a
+farm — 3 vendor drops in 12 replies is not every-reply-tags).
+
+ACCURACY GATE: check each item on the parent's list against the omitted
+gap before claiming the omission (settlement = finality, authorization =
+pre-payment spend control, identity = who pays — none is post-payment
+recourse). The reply claims only the gap: no product, no liveness, no
+mechanism.
+
+Quote-led opener mechanics: close the verbatim quote with its own period
+("...dispute.") and continue "then ..." — this keeps zero em-dashes (the
+attribution-dash idiom is where em-dashes creep into replies). Quote
+scope exempts the quoted fragment from STE and founder-token checks; the
+personal-account lowercase register holds under a Title-case essay
+parent.
+
+## One-proposal-per-run banking of the in-window original (2026-12-01)
+
+When a reply wins the slot, the fresh-left ORIGINAL whose window is open
+today gets source-verified in the SAME run and BANKED in the ledger entry
+with its payoff-collision dodge and grepped-clean carriers named — the
+next run inherits a verified head pick instead of re-deriving (it still
+re-verifies: inherited-claims law). Banked 12-01: claim_filing_bounty
+filer-side +1 unit (create_dispute.rs L152-159, claim_filing_bounty.rs
+L5-8/L28-35/L48-59/L83-90, ADR-0030 §1/§2/§4, CONTEXT.md L57-58) — the
+funding framing ("the filer put it there"), never the refund framing
+(= own 11-29 pm "the filer gets the fee back, to the unit" at 2d).

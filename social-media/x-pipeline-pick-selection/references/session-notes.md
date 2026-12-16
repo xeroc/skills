@@ -4,6 +4,61 @@ Dated receipts behind each law. Tokens quoted here are DRAFT TEXT that
 ran (spent) or was killed in-run; a later run greps its own candidates
 against these the same way it greps the ledger.
 
+## 2026-12-02 — Riprap am run (ownership-authority program address)
+
+**Pick:** the 12-01 pm directive named two ~Dec 2+ picks —
+"claimant-never-signs" and "ownership-authority signer". Screened by
+source comment, not name. The survivor drafted: "the key that ends a
+pool is a program address. no wallet holds it. / only dissolve signs
+with it, after the pull window. / the end follows the schedule." 150
+chars, ONE negation (the day's budget; trib am spent zero).
+
+**Law 8 receipt (name vs source comment):**
+- Banked since 11-30 pm as "claimant-never-signs (hanse claim_payout
+  cranker) ~Dec 2+", carried through five fresh-left menus.
+- Source comment, `programs/hanse/src/instructions/claim_payout.rs`
+  L22-23: "cranking someone else's claim pays that someone, never the
+  cranker." L8-12: "The claimant NEVER signs — the payout lands in their
+  canonical ATA whoever turns the crank."
+- Spent draft, own 12-01 am (1d, same account, pool program's crank.rs):
+  "the crank pays the payee the deposit fixed. whoever sends it. / a
+  stranger's token account fails. so does the owner's, once a sponsor
+  paid." Same claim (payout lands on the fixed payee regardless of who
+  cranks), different program, zero shared label tokens. The
+  instruction's other halves were also spent (spend+burn 11-28 pm,
+  cranker-pays-fee 11-18). Re-dated ~Dec 5+ behind crank-subject cooling.
+- The survivor's source read: `initialize_mutual.rs` L239/L333
+  (`ownership_authority: mutual_own`, a PDA), `dissolve.rs` L52
+  (`now >= pull_close_at`) + L64-80 (the only call site signing with
+  `mutual_own`), `liquidate.rs` L18-19. Grep `mutual_own` across
+  hanse = init + dissolve only — the "sole signer" fact is a count
+  receipt, not an inference.
+
+**Law 9 receipt (shared nouns per referent, logged):**
+- key — trib 12-02 am "one global key" (legacy payments delegate) vs the
+  ownership authority; mine used once, not count-framed.
+- address — own 12-01 pm "an address anyone can work out" (attestation
+  PDA) vs "a program address" (the authority).
+- wallet — own 12-01 pm (the member wallet) vs "no wallet" (any signer).
+- signs — trib 12-02 am "the program signs the pull under either key",
+  own 11-28 pm "the rights authority signs both" (bare SVO) vs "only
+  dissolve signs with it" (with-PP; "signs with" 0 hits anywhere).
+- pool — standing domain noun (own 0d/1d/3d headlines); unavoidable,
+  logged.
+
+**Other kills this run (each grepped):** "sits in the program" (sits =
+reservation), "lives in our program" (lives = reservation; trib 0d "the
+length lives in the type"), "a wallet never signs it" + "not a hand"
+(second negation — one-per-day), "the ending follows" (STE 3.5 own
+gerund → "the end", 0 hits any layer), "belongs to the program" (acc
+11-26 in-run kill "belongs to the program alone", avoided by
+construction), "has a date" / "dissolves after it" (own 11-17 am finite-
+pool payoff, 15d — the closer landed on the SIGNER instead).
+
+**Adjacent bank re-dated by this draft:** ADR-0002 fixed pull-window
+(~Dec 3+) — "after the pull window" is now a printed carrier, so that
+draft needs a different window construction.
+
 ## 2026-11-29 — Riprap pm run (hanse float sweep)
 
 **Pick:** own menu all dated; hanse never-read set read at the repo

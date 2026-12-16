@@ -2,6 +2,58 @@
 
 Newest first. Each entry: what was checked, which shape lied, the fix.
 
+## 2026-12-02 am — riprap ownership-authority program-address original (first run of the day)
+
+Original from a first read of `initialize_mutual.rs` (mutual_own PDA) + `dissolve.rs` +
+`liquidate.rs`. 150 chars, 3 beats, ONE negation (the day's budget; trib am spent zero),
+zero digits, STE 0/0 on the final text. Draft: "the key that ends a pool is a program
+address. no wallet holds it. / only dissolve signs with it, after the pull window. /
+the end follows the schedule."
+
+- **Pending file lagged its own ledger.** The file's top stamp and mtime said 12-01T07:47;
+  the ledger's newest own entry was 12-01T15:05 — the afternoon run's rewrite never
+  landed. Both Dec 1 drafts are spent-unposted (the afternoon one was DM-proposed from
+  the ledger only). Named both in the overwrite note and in the new ACCOUNT STATE line
+  ("PENDING-FILE REPAIR NAMED"). Now a procedure in SKILL.md. The tell: a file mtime
+  OLDER than the ledger's newest own-pipeline header.
+- **This run did NOT load this skill either** (loaded only the two manual skills named
+  in the task text). It hand-rolled `/tmp/riprap_killset_*.py` (bash `case` form first —
+  died on the parser) and `/tmp/riprap_closers_*.py`, and a per-token `for` loop of
+  `grep -c` over the ledger. The greps were at least DRAFT-TEXT-layer (`- Draft:` lines
+  only, hits line-inspected) and the kill set was assembled BEFORE phrasing. Still the
+  pattern the "load first" order forbids; `ledger_slice.py` / `echo_scan.py` /
+  `pending_verify.py` were all available and unused. `pending_verify.py` was NOT run on
+  the rewritten file this run — the next run should run it on
+  `~/.hermes/riprap_pending_tweet.md` before trusting the POST body.
+- **Banked pick killed by its own SOURCE COMMENT, not its name.** "claimant-never-signs"
+  (banked ~Dec 2+) read as a fresh axis by name; the comment in `claim_payout.rs`
+  ("cranking someone else's claim pays that someone, never the cranker") was the SAME
+  claim as the 12-01 am crank-destination draft at 1 day on the same account. Screening
+  order that worked: directive → menu picks → read each pick's source comment against
+  the 0–2d draft texts → source-verify the survivor only. Re-dated ~Dec 5+. The pick's
+  NAME carried zero collision information; the comment carried all of it.
+- **Shared-noun adjudication is per-referent.** Five nouns overlapped 0–1d drafts (key /
+  address / wallet / pool / signs). Each drafted because the referent differed (legacy
+  delegate vs ownership authority; attestation PDA vs authority; member wallet vs "no
+  wallet"; bare SVO "signs" vs "signs with" — 0 hits anywhere). Every one got a logged
+  line. Silence on a shared noun is the gap a later audit finds.
+- **STE gerund coinage → the code's own noun.** "the ending follows the schedule." raised
+  3.5 on a drafter-owned gerund (no source anchor) → "the end" (0 hits any layer). Third
+  instance of the 11-26 "spacing → whitespace" rule; note-and-keep stays for source
+  vocabulary only.
+- **Negation budget with a sibling already run:** trib am logged zero; this draft spent
+  one ("no wallet holds it"). A second negation ("not a hand", virgin) was dropped to
+  respect one-per-day. The spend was written into the state line so pm runs inherit it.
+- **Sandbox, new shape:** a `$(grep -c ...)` substitution inside a `cd && echo && ...
+  && ls | head` chain was refused as "command parser limit or malformed executable
+  payload" (hardline, exit -1). Same commands as separate lines, no substitution, ran
+  clean. Also: a bash `for ... case "$T" in *"$w"*)` word-sweep died on `syntax error
+  near unexpected token ')'` — put sweeps in a script file.
+- **Pre-existing duplicate ledger header** ("Packet-constraint original + DM sent
+  (Accord run, 2026-10-26T15:10)") is the known 10-27 double-append, documented in the
+  ledger intro. Not this run's; left in place. `ledger_append.py` landed cleanly
+  (char 2029, seam verified, header dedup checked).
+
 ## 2026-11-29 pm — riprap float-sweep-before-the-split original (second run of the day)
 
 Original from a first read of the hanse never-read set (`settle_pool.rs`, `settle_claim.rs`,
